@@ -1,0 +1,34 @@
+# Credentials and local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+*.kdbx
+*.creds
+*.secrets
+secrets/
+credentials/
+
+# Local diagnostic exports and raw evidence
+raw-evidence/
+*.evtx
+*.etl
+*.pcap
+*.pcapng
+*.dmp
+*.log
+
+# Virtual machine images and installers
+*.vhd
+*.vhdx
+*.vmdk
+*.iso
+*.intunewin
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/
