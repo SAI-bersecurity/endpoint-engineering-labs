@@ -21,7 +21,7 @@ A personal, hands-on learning portfolio focused on enterprise endpoint operation
 
 ## Progress
 
-Status: **Not started** — repository setup is complete. Lab results will be added as the exercises are performed and verified.
+Status: **In progress** — [7-Zip MSI application packaging](labs/7zip-msi-packaging/README.md) completed local lifecycle validation (6/6 scenarios passed).
 
 ## Lab environment and publication policy
 
