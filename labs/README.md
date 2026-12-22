@@ -1,20 +1,22 @@
-# Labs
+# Engineering lab catalog
 
-This directory contains reproducible personal lab exercises.
+[Repository home](../README.md) · [Learning roadmap](../docs/30-day-roadmap.md)
 
-## Completed labs
+| Technology | Project or learning resource | Status |
+| --- | --- | --- |
+| EUC foundations | [Architecture and role mapping](../docs/day-01-euc-foundations.md) | Documented study |
+| Windows fundamentals | Windows inventory and troubleshooting | Planned |
+| Networking | DNS, DHCP, VPN and Wi-Fi | Planned |
+| Active Directory | Domain services and GPO | Planned |
+| Entra ID | Identity and access | Planned |
+| Intune and Autopilot | Enrollment, policies and compliance | Planned |
+| Configuration Manager | MECM/SCCM and co-management | Planned |
+| Application packaging | [7-Zip MSI packaging](7zip-msi-packaging/README.md) | Local validation: 6/6 scenarios passed |
+| PowerShell | [Automation catalog](../scripts/README.md) | Packaging scripts available |
+| Endpoint security | Defender, BitLocker and LAPS | Planned |
+| Virtual desktops | AVD, Citrix and Horizon | Planned |
+| Capstone | Endpoint lifecycle | Planned |
 
-- [7-Zip MSI application packaging](7zip-msi-packaging/README.md) — silent installation, detection, removal, troubleshooting and six passing local lifecycle scenarios.
+## Organization
 
-## Planned subject areas
-
-- Windows, Active Directory and networking
-- Entra ID, Intune and Autopilot
-- MECM/SCCM and application deployment
-- PowerShell automation and endpoint security
-- Virtual desktops and endpoint troubleshooting
-- End-to-end endpoint lifecycle capstone
-
-For each completed exercise, create a folder using a descriptive name such as `windows-health-check` and document it with the [lab template](../templates/lab-template.md). Include only safe, sanitized evidence. Label walkthroughs and simulations honestly.
-
-See the [30-day roadmap](../docs/30-day-roadmap.md) for the planned daily sequence.
+Keep each lab in its own descriptively named folder with a README, project-specific scripts, validation results and sanitized evidence. Use the [lab template](../templates/lab-template.md). Keep shared tools in the scripts directory. Create new folders only when there is substantive work to add; preserve existing project links.
