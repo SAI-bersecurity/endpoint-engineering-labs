@@ -1,37 +1,36 @@
 # Endpoint Engineering Labs
 
-A personal, hands-on learning portfolio focused on enterprise endpoint operations, modern workplace management, identity, automation, and infrastructure troubleshooting.
+Personal engineering portfolio by Sai Akshith Kotha, focused on Windows endpoints, enterprise application deployment, modern workplace, identity and infrastructure automation.
 
-## Learning objectives
+[Professional portfolio repository](https://github.com/SAI-bersecurity/Saibersecurity-akshithkotha.com) · [GitHub profile](https://github.com/SAI-bersecurity)
 
-- Manage Windows endpoints using Microsoft Intune, Autopilot, and Configuration Manager (MECM/SCCM).
-- Troubleshoot Microsoft Entra ID, Active Directory, policies, networking, and endpoint security.
-- Create reusable PowerShell tools for diagnostics, application deployment, inventory, and remediation.
-- Explore virtual desktop infrastructure, including AVD, Citrix, and Omnissa Horizon.
-- Prepare for Microsoft MD-102 through documented practice and hands-on exercises.
+## Featured work
 
-## Repository guide
+| Project | Evidence | Status |
+| --- | --- | --- |
+| [7-Zip MSI application packaging](labs/7zip-msi-packaging/README.md) | PowerShell install, detection and uninstall scripts; execution transcript; six documented lifecycle scenarios | Local validation: 6/6 passed |
+| [EUC foundations and role mapping](docs/day-01-euc-foundations.md) | Architecture diagrams and endpoint lifecycle notes | Documented study |
+
+## Explore the repository
 
 | Location | Purpose |
 | --- | --- |
-| [30-day roadmap](docs/30-day-roadmap.md) | Daily learning and lab objectives |
-| [Labs](labs/README.md) | Completed and in-progress lab documentation |
-| [Scripts](scripts/README.md) | Reusable, tested automation and diagnostic scripts |
-| [Lab template](templates/lab-template.md) | Standard format for recording each exercise |
+| [Lab catalog](labs/README.md) | Projects organized by technology |
+| [30-day roadmap](docs/30-day-roadmap.md) | Planned exercises and progress |
+| [Automation catalog](scripts/README.md) | Reusable scripts and project-specific code |
+| [Lab template](templates/lab-template.md) | Standard documentation and validation format |
 
-## Progress
+## Learning areas
 
-Status: **In progress** — [7-Zip MSI application packaging](labs/7zip-msi-packaging/README.md) completed local lifecycle validation (6/6 scenarios passed).
+Windows, networking, Active Directory, Entra ID, Intune, Autopilot, Configuration Manager (SCCM/MECM), application packaging, PowerShell, endpoint security, Citrix, Horizon and Azure Virtual Desktop. Preparation includes MD-102 objectives.
 
-## Lab environment and publication policy
+## Publication and testing standards
 
-These are personal lab exercises, not employer records. Use test systems and fictional data only. Do not publish credentials, internal hostnames, company files, customer details, patient information, or unredacted diagnostic outputs. Do not run destructive commands against production devices.
-
-Each completed lab will document its objective, setup, implementation, validation, limitations, and lessons learned. Any untested or simulated result will be labeled accordingly.
+Personal test systems and fictional data only. Do not publish credentials, employer records, internal hostnames, customer or patient details, or unredacted diagnostic outputs. Do not run destructive commands against production devices. Each lab distinguishes observed results from simulations and untested work.
 
 ## References
 
 - [Microsoft MD-102 study guide](https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/md-102)
-- [Microsoft Intune documentation](https://learn.microsoft.com/en-us/intune/)
-- [Microsoft PowerShell documentation](https://learn.microsoft.com/en-us/powershell/)
-- [Azure Virtual Desktop documentation](https://learn.microsoft.com/en-us/azure/virtual-desktop/)
+- [Microsoft Intune](https://learn.microsoft.com/en-us/intune/)
+- [PowerShell](https://learn.microsoft.com/en-us/powershell/)
+- [Azure Virtual Desktop](https://learn.microsoft.com/en-us/azure/virtual-desktop/)
