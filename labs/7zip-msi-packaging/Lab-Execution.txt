@@ -1,0 +1,282 @@
+Windows PowerShell
+Copyright (C) Microsoft Corporation. All rights reserved.
+
+PS C:\WINDOWS\system32> New-Item -Path "C:\PackagingLab\7Zip" -ItemType Directory -Force
+
+
+    Directory: C:\PackagingLab
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+d-----        12/21/2026   5:21 PM                7Zip
+
+
+PS C:\WINDOWS\system32> New-Item -Path "C:\PackagingLab\7Zip\Source" -ItemType Directory -Force
+>>
+>> New-Item -Path "C:\PackagingLab\7Zip\Logs" -ItemType Directory -Force
+
+
+    Directory: C:\PackagingLab\7Zip
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+d-----        12/21/2026   5:23 PM                Source
+d-----        12/21/2026   5:23 PM                Logs
+
+
+PS C:\WINDOWS\system32> Get-ChildItem "C:\PackagingLab\7Zip\Source"
+
+
+    Directory: C:\PackagingLab\7Zip\Source
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a----        12/21/2026   5:23 PM        2003456 7Zip.msi.msi
+
+
+PS C:\WINDOWS\system32> msiexec /?
+PS C:\WINDOWS\system32> msiexec /i "C:\PackagingLab\7Zip\Source\7Zip.msi"
+PS C:\WINDOWS\system32> Rename-Item "C:\PackagingLab\7Zip\Source\7Zip.msi.msi" -NewName "7Zip.msi"
+PS C:\WINDOWS\system32> Test-Path "C:\PackagingLab\7Zip\Source\7Zip.msi"
+True
+PS C:\WINDOWS\system32> msiexec /i "C:\PackagingLab\7Zip\Source\7Zip.msi"
+PS C:\WINDOWS\system32> Test-Path "C:\Program Files\7-Zip\7z.exe"
+True
+PS C:\WINDOWS\system32> $process = Start-Process -FilePath "msiexec.exe" `
+>> -ArgumentList '/x "C:\PackagingLab\7Zip\Source\7Zip.msi" /qn /norestart' `
+>> -Wait -PassThru
+>>
+>> $process.ExitCode
+0
+PS C:\WINDOWS\system32> Test-Path "C:\Program Files\7-Zip\7z.exe"
+False
+PS C:\WINDOWS\system32> $process = Start-Process -FilePath "msiexec.exe" `
+>> -ArgumentList '/i "C:\PackagingLab\7Zip\Source\7Zip.msi" /qn /norestart /L*v "C:\PackagingLab\7Zip\Logs\Install.log"' `
+>> -Wait -PassThru
+>>
+>> $process.ExitCode
+0
+PS C:\WINDOWS\system32> Test-Path "C:\Program Files\7-Zip\7z.exe"
+True
+PS C:\WINDOWS\system32> notepad "C:\PackagingLab\7Zip\Logs\Install.log"
+PS C:\WINDOWS\system32> Select-String -Path "C:\PackagingLab\7Zip\Logs\Install.log" `
+>> -Pattern "Return value 3","MainEngineThread is returning"
+
+C:\PackagingLab\7Zip\Logs\Install.log:977:MSI (s) (20:DC) [17:44:50:226]: MainEngineThread is
+returning 0
+C:\PackagingLab\7Zip\Logs\Install.log:989:MSI (c) (30:DC) [17:44:50:257]: MainEngineThread is
+returning 0
+
+
+PS C:\WINDOWS\system32> Test-Path "C:\Program Files\7-Zip\7z.exe"
+True
+PS C:\WINDOWS\system32> (Get-Item "C:\Program Files\7-Zip\7z.exe").VersionInfo
+
+ProductVersion   FileVersion      FileName
+--------------   -----------      --------
+26.06            26.06            C:\Program Files\7-Zip\7z.exe
+
+
+PS C:\WINDOWS\system32> (Get-Item "C:\Program Files\7-Zip\7z.exe").VersionInfo.ProductVersion
+26.06
+PS C:\WINDOWS\system32> Get-ItemProperty "HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\*" |
+>> Where-Object { $_.DisplayName -like "*7-Zip*" } |
+>> Select-Object DisplayName, DisplayVersion, Publisher, UninstallString, PSChildName
+
+
+DisplayName     : 7-Zip 26.06 (x64 edition)
+DisplayVersion  : 26.06.00.0
+Publisher       : Igor Pavlov
+UninstallString : MsiExec.exe /I{23170F69-40C1-2702-2606-000001000000}
+PSChildName     : {23170F69-40C1-2702-2606-000001000000}
+
+
+
+PS C:\WINDOWS\system32> notepad "C:\PackagingLab\7Zip\Install.ps1"
+PS C:\WINDOWS\system32> $PSScriptRoot\Source\7Zip.msi
+At line:1 char:14
++ $PSScriptRoot\Source\7Zip.msi
++              ~~~~~~~~~~~~~~~~
+Unexpected token '\Source\7Zip.msi' in expression or statement.
+    + CategoryInfo          : ParserError: (:) [], ParentContainsErrorRecordException
+    + FullyQualifiedErrorId : UnexpectedToken
+
+PS C:\WINDOWS\system32> powershell.exe -NoProfile -File "C:\PackagingLab\7Zip\Install.ps1"
+Starting 7-Zip installation...
+Installation successful.
+Exit Code: 0
+Log File: C:\PackagingLab\7Zip\Logs\Install.log
+PS C:\WINDOWS\system32> notepad "C:\PackagingLab\7Zip\Uninstall.ps1"
+PS C:\WINDOWS\system32> powershell.exe -NoProfile -File "C:\PackagingLab\7Zip\Uninstall.ps1"
+Starting 7-Zip uninstallation...
+Uninstallation successful.
+Exit Code: 0
+Log File: C:\PackagingLab\7Zip\Logs\Uninstall.log
+PS C:\WINDOWS\system32> Test-Path "C:\Program Files\7-Zip\7z.exe"
+False
+PS C:\WINDOWS\system32> notepad "C:\PackagingLab\7Zip\Detection.ps1"
+PS C:\WINDOWS\system32> powershell.exe -NoProfile -File "C:\PackagingLab\7Zip\Detection.ps1"
+>> $LASTEXITCODE
+0
+PS C:\WINDOWS\system32> powershell.exe -NoProfile -File "C:\PackagingLab\7Zip\Uninstall.ps1"
+>> $LASTEXITCODE
+Starting 7-Zip uninstallation...
+Application is already absent.
+0
+PS C:\WINDOWS\system32> powershell.exe -NoProfile -File "C:\PackagingLab\7Zip\Detection.ps1"
+>> $LASTEXITCODE
+0
+PS C:\WINDOWS\system32> powershell.exe -NoProfile -File "C:\PackagingLab\7Zip\Install.ps1"
+>> $LASTEXITCODE
+Starting 7-Zip installation...
+Installation successful.
+Exit Code: 0
+Log File: C:\PackagingLab\7Zip\Logs\Install.log
+0
+PS C:\WINDOWS\system32> Get-Content "C:\PackagingLab\7Zip\Uninstall.ps1"
+
+# Application: 7-Zip 26.06
+# Purpose: Silent MSI uninstallation
+# Author: Sai Akshith
+# Version: 1.0
+
+$ErrorActionPreference = "Stop"
+
+$ProductCode = "{23170F69-40C1-2702-2606-000001000000}"
+$LogFolder = "$PSScriptRoot\Logs"
+$LogFile = "$LogFolder\Uninstall.log"
+
+New-Item -Path $LogFolder -ItemType Directory -Force | Out-Null
+
+Write-Host "Starting 7-Zip uninstallation..."
+
+$Process = Start-Process -FilePath "msiexec.exe" `
+    -ArgumentList "/x $ProductCode /qn /norestart /L*v `"$LogFile`"" `
+    -Wait -PassThru
+
+if ($Process.ExitCode -in @(0, 3010, 1641)) {
+    Write-Host "Uninstallation successful."
+} elseif ($Process.ExitCode -eq 1605) {
+    Write-Host "Application is already absent."
+    exit 0
+} else {
+    Write-Host "Uninstallation failed."
+}
+
+Write-Host "Exit Code: $($Process.ExitCode)"
+Write-Host "Log File: $LogFile"
+
+exit $Process.ExitCode
+PS C:\WINDOWS\system32> Select-String -Path "C:\PackagingLab\7Zip\Logs\Uninstall.log" -Pattern "MainEngineThread is returning","1605","Return value 3"
+
+C:\PackagingLab\7Zip\Logs\Uninstall.log:22:MSI (s) (D4:4C) [18:00:45:961]: MainEngineThread is
+returning 1605
+C:\PackagingLab\7Zip\Logs\Uninstall.log:30:MSI (c) (C8:F4) [18:00:45:965]: MainEngineThread is
+returning 1605
+
+
+PS C:\WINDOWS\system32> Get-ItemProperty "HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\*" |
+>> Where-Object { $_.DisplayName -like "*7-Zip*" } |
+>> Select-Object DisplayName, DisplayVersion, PSChildName
+
+DisplayName               DisplayVersion PSChildName
+-----------               -------------- -----------
+7-Zip 26.06 (x64 edition) 26.06.00.0     {23170F69-40C1-2702-2606-000001000000}
+
+
+PS C:\WINDOWS\system32> Get-Content "C:\PackagingLab\7Zip\Uninstall.ps1"
+
+# Application: 7-Zip 26.06
+# Purpose: Silent MSI uninstallation
+# Author: Sai Akshith
+# Version: 1.0
+
+$ErrorActionPreference = "Stop"
+
+$ProductCode = "{23170F69-40C1-2702-2606-000001000000}"
+$LogFolder = "$PSScriptRoot\Logs"
+$LogFile = "$LogFolder\Uninstall.log"
+
+New-Item -Path $LogFolder -ItemType Directory -Force | Out-Null
+
+Write-Host "Starting 7-Zip uninstallation..."
+
+$Process = Start-Process -FilePath "msiexec.exe" `
+    -ArgumentList "/x $ProductCode /qn /norestart /L*v `"$LogFile`"" `
+    -Wait -PassThru
+
+if ($Process.ExitCode -in @(0, 3010, 1641)) {
+    Write-Host "Uninstallation successful."
+} elseif ($Process.ExitCode -eq 1605) {
+    Write-Host "Application is already absent."
+    exit 0
+} else {
+    Write-Host "Uninstallation failed."
+}
+
+Write-Host "Exit Code: $($Process.ExitCode)"
+Write-Host "Log File: $LogFile"
+
+exit $Process.ExitCode
+PS C:\WINDOWS\system32> Get-Content "C:\PackagingLab\7Zip\Detection.ps1"
+PS C:\WINDOWS\system32> Select-String -Path "C:\PackagingLab\7Zip\Logs\Uninstall.log" -Pattern "MainEngineThread is returning","1605","Return value 3"
+
+C:\PackagingLab\7Zip\Logs\Uninstall.log:22:MSI (s) (D4:4C) [18:00:45:961]: MainEngineThread is
+returning 1605
+C:\PackagingLab\7Zip\Logs\Uninstall.log:30:MSI (c) (C8:F4) [18:00:45:965]: MainEngineThread is
+returning 1605
+
+
+PS C:\WINDOWS\system32> notepad "C:\PackagingLab\7Zip\Detection.ps1"
+PS C:\WINDOWS\system32> powershell.exe -NoProfile -File "C:\PackagingLab\7Zip\Detection.ps1"
+>> $LASTEXITCODE
+7-Zip 26.6 detected.
+0
+PS C:\WINDOWS\system32> $App = Get-ItemProperty "HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\*" |
+>> Where-Object { $_.DisplayName -eq "7-Zip 26.06 (x64 edition)" }
+>>
+>> $ProductCode = $App.PSChildName
+>>
+>> $ProductCode
+{23170F69-40C1-2702-2606-000001000000}
+PS C:\WINDOWS\system32> $Process = Start-Process -FilePath "msiexec.exe" `
+>> -ArgumentList "/x `"$ProductCode`" /qn /norestart /L*v `"C:\PackagingLab\7Zip\Logs\Uninstall-Test.log`"" `
+>> -Wait -PassThru
+>>
+>> $Process.ExitCode
+0
+PS C:\WINDOWS\system32> Test-Path "C:\Program Files\7-Zip\7z.exe"
+False
+PS C:\WINDOWS\system32> powershell.exe -NoProfile -File "C:\PackagingLab\7Zip\Detection.ps1"
+>> $LASTEXITCODE
+1
+PS C:\WINDOWS\system32> powershell.exe -NoProfile -File "C:\PackagingLab\7Zip\Install.ps1"
+>> $LASTEXITCODE
+Starting 7-Zip installation...
+Installation successful.
+Exit Code: 0
+Log File: C:\PackagingLab\7Zip\Logs\Install.log
+0
+PS C:\WINDOWS\system32> powershell.exe -NoProfile -File "C:\PackagingLab\7Zip\Detection.ps1"
+>> $LASTEXITCODE
+7-Zip 26.6 detected.
+0
+PS C:\WINDOWS\system32> powershell.exe -NoProfile -File "C:\PackagingLab\7Zip\Uninstall.ps1"
+>> $LASTEXITCODE
+Starting 7-Zip uninstallation...
+Uninstallation successful.
+Exit Code: 0
+Log File: C:\PackagingLab\7Zip\Logs\Uninstall.log
+0
+PS C:\WINDOWS\system32> powershell.exe -NoProfile -File "C:\PackagingLab\7Zip\Detection.ps1"
+>> $LASTEXITCODE
+1
+PS C:\WINDOWS\system32> powershell.exe -NoProfile -File "C:\PackagingLab\7Zip\Uninstall.ps1"
+>> $LASTEXITCODE
+Starting 7-Zip uninstallation...
+Application is already absent.
+0
+PS C:\WINDOWS\system32> 
