@@ -1,6 +1,10 @@
 # Labs
 
-This directory will contain reproducible personal lab exercises. No completed labs have been recorded yet.
+This directory contains reproducible personal lab exercises.
+
+## Completed labs
+
+- [7-Zip MSI application packaging](7zip-msi-packaging/README.md) — silent installation, detection, removal, troubleshooting and six passing local lifecycle scenarios.
 
 ## Planned subject areas
 
