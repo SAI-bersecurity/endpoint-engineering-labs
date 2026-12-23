@@ -10,6 +10,7 @@ Personal engineering portfolio by Sai Akshith Kotha, focused on Windows endpoint
 | --- | --- | --- |
 | [7-Zip MSI application packaging](labs/7zip-msi-packaging/README.md) | PowerShell install, detection and uninstall scripts; execution transcript; six documented lifecycle scenarios | Local validation: 6/6 passed |
 | [7-Zip Orca and MST customization](labs/7zip-mst-customization/README.md) | Transform generation, silent install automation, configuration-aware detection, positive and negative QA evidence | Local validation: 11/11 passed |
+| [Notepad++ EXE application packaging](labs/notepadplusplus-exe-packaging/README.md) | NSIS silent switches, SHA256 verification, PowerShell lifecycle automation, timestamped logs and negative tests | Local validation: 8/8 scripted scenarios passed |
 | [EUC foundations and role mapping](docs/day-01-euc-foundations.md) | Architecture diagrams and endpoint lifecycle notes | Documented study |
 
 ## Explore the repository

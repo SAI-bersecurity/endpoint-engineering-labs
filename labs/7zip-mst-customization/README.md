@@ -83,7 +83,7 @@ Test-Path "C:\Program Files\7-Zip\7z.exe"
 - The detection script is specific to this release/product code and one customized property; it does not prove that every possible customization is present or that the transform is the only way to apply the property.
 - Negative tests cover an absent app and the uncustomized same-version installation. Other versions, malformed version strings, missing MSI/MST inputs, reboot-required cases, Intune/SCCM, SYSTEM context, and secure transform caching have not been tested. The observed log reported unsecured transforms. Retain matching source files and validate transform security/caching before enterprise deployment.
 - The final observed state is original 7-Zip installed (customized detection exit 1). Vendor MSI, binary MST, raw logs and personal screenshots are excluded. Recreate the transform as above.
-- Next exercise: EXE silent installation packaging.
+- Next exercise: [EXE silent installation packaging](../notepadplusplus-exe-packaging/README.md).
 
 ## References
 
