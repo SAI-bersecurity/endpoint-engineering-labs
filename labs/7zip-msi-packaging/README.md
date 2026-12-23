@@ -45,4 +45,4 @@ The initial uninstall script treated 1605 as success without independent validat
 
 ## Limitations and next steps
 
-This is a local learning lab, not a production deployment. Intune, SCCM, upgrades, SYSTEM-context execution and restart-required cases have not been tested. Exact local script files and raw evidence were not uploaded; results above are transcribed from the observed console screenshots. Next: Orca and MST customization.
+This is a local learning lab, not a production deployment. Intune, SCCM, upgrades, SYSTEM-context execution and restart-required cases have not been tested. Exact local script files and raw evidence were not uploaded; results above are transcribed from the observed console screenshots. Continuation: [Orca and MST customization](../7zip-mst-customization/README.md).

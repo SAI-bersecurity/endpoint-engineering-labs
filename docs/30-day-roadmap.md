@@ -23,7 +23,7 @@ Use a personal Windows computer or disposable VM. Intune, Entra premium capabili
 | 12 | Intune operations | Practice safe sync/diagnostics, RBAC, scope tags and cross-platform enrollment scenarios. | Planned |
 | 13 | Configuration Manager | Map site roles, deployment collections, content distribution and client troubleshooting. | Planned |
 | 14 | Co-management | Design workload transition from MECM to Intune; record decision criteria and rollback. | Planned |
-| 15 | Application packaging | Create a lab MSI or Win32 package, silent install command and detection rule. | Planned |
+| 15 | Application packaging | Create a lab MSI or Win32 package, silent install command and detection rule. | Local MSI and [MST lab](../labs/7zip-mst-customization/README.md) validated; Win32 deployment planned |
 | 16 | Intune application deployment | Create or document assignment, requirements, dependencies, uninstall and failure diagnosis. | Planned |
 | 17 | PowerShell automation | Write and test a read-only Windows health/inventory script; capture sanitized test cases. | Planned |
 | 18 | Remediation and Graph | Build detection/remediation scripts for a harmless test condition; study Graph authentication and least privilege. | Planned |

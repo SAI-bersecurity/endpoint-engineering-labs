@@ -12,6 +12,7 @@
 | Intune and Autopilot | Enrollment, policies and compliance | Planned |
 | Configuration Manager | MECM/SCCM and co-management | Planned |
 | Application packaging | [7-Zip MSI packaging](7zip-msi-packaging/README.md) | Local validation: 6/6 scenarios passed |
+| Application packaging | [7-Zip Orca and MST customization](7zip-mst-customization/README.md) | Local validation: 11/11 checks passed |
 | PowerShell | [Automation catalog](../scripts/README.md) | Packaging scripts available |
 | Endpoint security | Defender, BitLocker and LAPS | Planned |
 | Virtual desktops | AVD, Citrix and Horizon | Planned |
